@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Edit Profile</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Personal Information Section -->
+                        <h5 class="mb-3">Personal Information</h5>
+                        
+                        <!-- Bio Field -->
+                        <div class="form-group mb-3">
+                            <label for="id_bio" class="form-label">About/Bio:</label>
+                            <textarea name="bio" class="form-control" id="id_bio" rows="4" 
+                                      placeholder="Tell others about yourself, your skills, and experience...">{% if user_form.bio.value %}{{ user_form.bio.value }}{% endif %}</textarea>
+                            <small class="form-text text-muted">Tell others about yourself, your skills, and experience.</small>
+                        </div>
+
+                        <!-- Phone Number Field -->
+                        <div class="form-group mb-3">
+                            <label for="id_phone_number" class="form-label">Phone Number:</label>
+                            <input type="text" name="phone_number" class="form-control" id="id_phone_number" 
+                                   value="{% if user_form.phone_number.value %}{{ user_form.phone_number.value }}{% endif %}" 
+                                   placeholder="Enter your phone number">
+                        </div>
+
+                        <!-- Profile Image Field -->
+                        <div class="form-group mb-4">
+                            <label for="id_profile_image" class="form-label">Profile Image:</label>
+                            <input type="file" name="profile_image" class="form-control" id="id_profile_image">
+                            {% if user.profile_image %}
+                                <small class="form-text text-muted">Current: {{ user.profile_image.name }}</small>
+                            {% endif %}
+                        </div>
+
+                        <!-- Professional Information Section -->
+                        <h5 class="mb-3">Professional Information</h5>
+                        
+                        <!-- Skills Field -->
+                        <div class="form-group mb-3">
+                            <label class="form-label">Skills:</label>
+                            <div class="skills-checkbox">
+                                {% for skill in skills %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="skills" value="{{ skill.id }}" 
+                                           id="skill_{{ skill.id }}" 
+                                           {% if skill in form.skills.value %}checked{% endif %}>
+                                    <label class="form-check-label" for="skill_{{ skill.id }}">
+                                        {{ skill.name }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <!-- Hourly Rate Field -->
+                        <div class="form-group mb-3">
+                            <label for="id_hourly_rate" class="form-label">Hourly Rate ($):</label>
+                            <input type="number" name="hourly_rate" class="form-control" id="id_hourly_rate" 
+                                   value="{% if form.hourly_rate.value %}{{ form.hourly_rate.value }}{% endif %}" 
+                                   step="0.01" min="0" placeholder="Enter your hourly rate">
+                        </div>
+                        
+                        <!-- Experience Field -->
+                        <div class="form-group mb-4">
+                            <label for="id_experience" class="form-label">Experience (years):</label>
+                            <input type="number" name="experience" class="form-control" id="id_experience" 
+                                   value="{% if form.experience.value %}{{ form.experience.value }}{% endif %}" 
+                                   min="0" placeholder="Years of experience">
+                        </div>
+
+                        <!-- Portfolio Link Field -->
+                        <div class="form-group mb-4">
+                            <label for="id_portfolio_link" class="form-label">Portfolio Link:</label>
+                            <input type="url" name="portfolio_link" class="form-control" id="id_portfolio_link" 
+                                   value="{% if form.portfolio_link.value %}{{ form.portfolio_link.value }}{% endif %}" 
+                                   placeholder="https://yourportfolio.com">
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'profile' %}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: none;
+    }
+    .card-header {
+        border-bottom: 1px solid rgba(0,0,0,0.125);
+    }
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    .skills-checkbox {
+        max-height: 200px;
+        overflow-y: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        padding: 15px;
+    }
+    .form-check {
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}

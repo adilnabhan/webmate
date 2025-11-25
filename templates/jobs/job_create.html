@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Post a New Job</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <!-- Basic Job Information -->
+                        <h5 class="mb-3 border-bottom pb-2">Job Details</h5>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Job Title *</label>
+                            {{ form.title }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Description *</label>
+                            {{ form.description }}
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Category *</label>
+                                    {{ form.category }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Job Type *</label>
+                                    {{ form.job_type }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Budget ($) *</label>
+                            {{ form.budget }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Required Skills *</label>
+                            <div class="skills-checkbox border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                                {{ form.skills_required }}
+                            </div>
+                        </div>
+
+                        <!-- Google Forms Section -->
+                        <h5 class="mb-3 border-bottom pb-2 mt-4">External Application (Optional)</h5>
+                        
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-info-circle me-2"></i>Google Forms Integration</h6>
+                            <p class="mb-0">Add a Google Forms link to allow applicants to apply externally. This is optional - applicants can still apply directly through WorkMate.</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Google Forms Application URL</label>
+                            {{ form.google_form_url }}
+                            <div class="form-text">
+                                <i class="fab fa-google me-1"></i>
+                                Paste your Google Forms link here. Example: 
+                                <code>https://docs.google.com/forms/d/e/.../viewform</code>
+                            </div>
+                        </div>
+                        
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h6><i class="fas fa-lightbulb me-2"></i>How to get your Google Forms link:</h6>
+                                <ol class="small mb-0">
+                                    <li>Create a form at <a href="https://forms.google.com" target="_blank">forms.google.com</a></li>
+                                    <li>Click "Send" and copy the link</li>
+                                    <li>Paste the link above</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'job_list' %}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                Post Job
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: none;
+    }
+    .skills-checkbox {
+        background-color: #f8f9fa;
+    }
+    .form-check {
+        margin-bottom: 0.5rem;
+    }
+    .alert-info {
+        border-left: 4px solid #17a2b8;
+    }
+</style>
+{% endblock %}

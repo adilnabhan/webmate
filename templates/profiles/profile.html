@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-4">
+            <!-- Profile Card -->
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" 
+                         style="width: 120px; height: 120px; font-size: 48px;">
+                        {{ profile_user.username|first|upper }}
+                    </div>
+                    <h4>{{ profile_user.get_full_name|default:profile_user.username }}</h4>
+                    <p class="text-muted">{{ profile_user.user_type|title }}</p>
+                    
+                    {% if profile_user.user_type == 'freelancer' and freelancer_profile %}
+                    <div class="mb-3">
+                        <div class="rating mb-2">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= freelancer_profile.rating %}
+                                    <i class="fas fa-star text-warning"></i>
+                                {% else %}
+                                    <i class="far fa-star text-warning"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p><strong>${{ freelancer_profile.hourly_rate }}/hr</strong></p>
+                        <p>{{ freelancer_profile.experience }} years experience</p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if user == profile_user %}
+                    <a href="{% url 'profile_edit' %}" class="btn btn-primary w-100">Edit Profile</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <!-- Profile Details -->
+            <div class="card">
+                <div class="card-header">
+                    <h5>Profile Information</h5>
+                </div>
+                <div class="card-body">
+                    {% if profile_user.user_type == 'freelancer' and freelancer_profile %}
+                    <h6>Skills</h6>
+                    <div class="mb-3">
+                        {% for skill in freelancer_profile.skills.all %}
+                        <span class="badge bg-primary me-1">{{ skill.name }}</span>
+                        {% empty %}
+                        <p class="text-muted">No skills added yet.</p>
+                        {% endfor %}
+                    </div>
+                    
+                    <h6>About</h6>
+                    <p class="mb-3">{{ profile_user.bio|default:"No bio provided." }}</p>
+                    
+                    <h6>Portfolio</h6>
+                    {% if freelancer_profile.portfolio_link %}
+                    <a href="{{ freelancer_profile.portfolio_link }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                        View Portfolio
+                    </a>
+                    {% else %}
+                    <p class="text-muted">No portfolio link provided.</p>
+                    {% endif %}
+                    
+                    {% elif profile_user.user_type == 'employer' and employer_profile %}
+                    <h6>Company Information</h6>
+                    <p><strong>Company:</strong> {{ employer_profile.company_name|default:"Not specified" }}</p>
+                    <p><strong>Website:</strong> 
+                        {% if employer_profile.company_website %}
+                        <a href="{{ employer_profile.company_website }}" target="_blank">{{ employer_profile.company_website }}</a>
+                        {% else %}
+                        Not specified
+                        {% endif %}
+                    </p>
+                    <p><strong>Company Size:</strong> {{ employer_profile.company_size|default:"Not specified" }}</p>
+                    
+                    <h6>Posted Jobs</h6>
+                    {% for job in posted_jobs %}
+                    <div class="card mb-2">
+                        <div class="card-body">
+                            <h6>{{ job.title }}</h6>
+                            <p class="mb-1">{{ job.description|truncatewords:20 }}</p>
+                            <small class="text-muted">${{ job.budget }} • {{ job.created_at|timesince }} ago</small>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="text-muted">No jobs posted yet.</p>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

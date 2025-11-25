@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-4 mb-4">Find Your Perfect Work Match</h1>
+        <p class="lead mb-4">Connect with top freelancers or find your dream projects</p>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <form action="{% url 'job_list' %}" method="get" class="d-flex">
+                    <input type="text" name="search" class="form-control me-2" placeholder="Search jobs or freelancers...">
+                    <button type="submit" class="btn btn-gradient">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Browse by Category</h2>
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-md-3 mb-4">
+                <a href="{% url 'job_list' %}?category={{ category.id }}" class="text-decoration-none">
+                    <div class="card category-card text-center h-100">
+                        <div class="card-body">
+                            <i class="fas fa-code fa-2x text-primary mb-3"></i>
+                            <h5 class="card-title">{{ category.name }}</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>No categories available yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Jobs -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Featured Jobs</h2>
+        <div class="row">
+            {% for job in featured_jobs %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ job.title }}</h5>
+                        <p class="card-text">{{ job.description|truncatewords:20 }}</p>
+                        <span class="badge bg-primary">{{ job.category.name }}</span>
+                        <span class="badge bg-secondary">${{ job.budget }}</span>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Posted {{ job.created_at|timesince }} ago</small>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>No featured jobs available at the moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'job_list' %}" class="btn btn-primary">View All Jobs</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Freelancers -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Top Freelancers</h2>
+        <div class="row">
+            {% for freelancer in featured_freelancers %}
+            <div class="col-md-3 mb-4">
+                <div class="card profile-card text-center h-100">
+                    <div class="card-body">
+                        <img src="{% if freelancer.user.profile_image and freelancer.user.profile_image.url %}{{ freelancer.user.profile_image.url }}{% else %}/static/images/default-avatar.png{% endif %}" 
+                             class="rounded-circle mb-3" width="80" height="80" style="object-fit: cover;">
+                        <h5 class="card-title">{{ freelancer.user.get_full_name|default:freelancer.user.username }}</h5>
+                        <p class="text-muted">
+                            {% for skill in freelancer.skills.all|slice:":2" %}
+                                <span class="badge bg-light text-dark">{{ skill.name }}</span>
+                            {% endfor %}
+                        </p>
+                        <div class="rating mb-2">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= freelancer.rating %}
+                                    <i class="fas fa-star text-warning"></i>
+                                {% else %}
+                                    <i class="far fa-star text-warning"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="card-text">${{ freelancer.hourly_rate }}/hr</p>
+                        <a href="{% url 'profile' freelancer.user.username %}" class="btn btn-outline-primary btn-sm">View Profile</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>No freelancers available at the moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'freelancer_list' %}" class="btn btn-primary">View All Freelancers</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

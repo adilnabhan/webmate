@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Freelancers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --light-color: #f5f7fa;
+            --dark-color: #333;
+            --gray-color: #7f8c8d;
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--gray-color);
+            font-size: 1.1rem;
+        }
+        
+        .freelancers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .freelancer-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .freelancer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .profile-image {
+            height: 200px;
+            background-color: #e0e6ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-placeholder {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .image-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #95a5a6;
+        }
+        
+        .profile-content {
+            padding: 20px;
+        }
+        
+        .profile-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .profile-skill {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .profile-rate {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .profile-bio {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .view-all {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .view-all a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .view-all a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #ecf0f1;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .freelancers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">Free<span>Lance</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Find Work</a></li>
+                    <li><a href="#" class="active">Freelancers</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-title">
+            <h1>Top Freelancers</h1>
+            <p class="subtitle">Find the perfect professional for your project</p>
+        </div>
+        
+        <div class="freelancers-grid">
+            <!-- Freelancer 1 -->
+            <div class="freelancer-card">
+                <div class="profile-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-user-circle"></i>
+                        <p>Image not available</p>
+                        <p>element5-digital-OyCl7Y4y0Bk-unsplash.jpg</p>
+                    </div>
+                </div>
+                <div class="profile-content">
+                    <h2 class="profile-name">asil</h2>
+                    <p class="profile-skill">Full Stack Developer</p>
+                    <p class="profile-rate">$0.34/hr</p>
+                    <p class="profile-bio">Experienced full stack developer with 5+ years in web development. Specializing in JavaScript, React, Node.js, and MongoDB. Passionate about creating efficient and scalable solutions.</p>
+                    <a href="#" class="btn">View Profile</a>
+                </div>
+            </div>
+            
+            <!-- Freelancer 2 -->
+            <div class="freelancer-card">
+                <div class="profile-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-user-circle"></i>
+                        <p>Image not available</p>
+                        <p>13520.JPG</p>
+                    </div>
+                </div>
+                <div class="profile-content">
+                    <h2 class="profile-name">Adlinabhanc.v</h2>
+                    <p class="profile-skill">UI/UX Designer</p>
+                    <p class="profile-rate">$0.00/hr</p>
+                    <p class="profile-bio">Creative UI/UX designer with a focus on user-centered design. Skilled in creating intuitive interfaces and engaging user experiences. Proficient in Figma, Adobe XD, and prototyping tools.</p>
+                    <a href="#" class="btn">View Profile</a>
+                </div>
+            </div>
+            
+            <!-- Freelancer 3 -->
+            <div class="freelancer-card">
+                <div class="profile-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-user-circle"></i>
+                        <p>Image not available</p>
+                        <p>urliselement5-digital-OyCl7Y4y0Bk-unsplash.jpg</p>
+                    </div>
+                </div>
+                <div class="profile-content">
+                    <h2 class="profile-name">asdf</h2>
+                    <p class="profile-skill">Python: Django</p>
+                    <p class="profile-rate">$100.00/hr</p>
+                    <p class="profile-bio">Senior Django developer with extensive experience in building robust web applications. Expertise in REST APIs, database design, and cloud deployment. Strong problem-solving skills and attention to detail.</p>
+                    <a href="#" class="btn">View Profile</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="view-all">
+            <a href="#">View All Freelancers <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>We connect businesses with top freelance talent from around the world. Our platform makes it easy to find the right professional for your project.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#">Home</a>
+                    <a href="#">Find Work</a>
+                    <a href="#">Freelancers</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> info@freelanceplatform.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 100</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Freelancer Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

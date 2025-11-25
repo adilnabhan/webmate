@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-3">
+            <!-- Skills Filter -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Filter by Skills</h5>
+                </div>
+                <div class="card-body">
+                    <form method="get">
+                        <div class="mb-3">
+                            <select name="skill" class="form-select">
+                                <option value="">All Skills</option>
+                                {% for skill in skills %}
+                                <option value="{{ skill.id }}" {% if request.GET.skill == skill.id|stringformat:"i" %}selected{% endif %}>
+                                    {{ skill.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <h2 class="mb-4">Freelancers</h2>
+            
+            <div class="row">
+                {% for freelancer in freelancers %}
+                <div class="col-md-6 mb-4">
+                    <div class="card profile-card h-100">
+                        <div class="card-body text-center">
+                            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" 
+                                 style="width: 80px; height: 80px; font-size: 24px;">
+                                {{ freelancer.user.username|first|upper }}
+                            </div>
+                            <h5 class="card-title">{{ freelancer.user.get_full_name|default:freelancer.user.username }}</h5>
+                            <p class="text-muted">
+                                {% for skill in freelancer.skills.all|slice:":3" %}
+                                    <span class="badge bg-light text-dark">{{ skill.name }}</span>
+                                {% endfor %}
+                            </p>
+                            <div class="rating mb-2">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= freelancer.rating %}
+                                        <i class="fas fa-star text-warning"></i>
+                                    {% else %}
+                                        <i class="far fa-star text-warning"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <p class="card-text"><strong>${{ freelancer.hourly_rate }}/hr</strong></p>
+                            <p class="card-text">{{ freelancer.experience }} years experience</p>
+                            <a href="{% url 'profile' freelancer.user.username %}" class="btn btn-outline-primary btn-sm">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <h4>No freelancers found</h4>
+                    <p>Try adjusting your filter criteria.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

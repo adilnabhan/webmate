@@ -1,0 +1,353 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Job Details -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">{{ job.title }}</h4>
+                        {% if job.google_form_url %}
+                        <span class="badge bg-light text-primary">
+                            <i class="fab fa-google me-1"></i>
+                            Google Forms Available
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h6 class="text-primary">Job Description</h6>
+                        <p class="card-text">{{ job.description|linebreaks }}</p>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-primary">Job Details</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <strong><i class="fas fa-folder me-2 text-muted"></i>Category:</strong> 
+                                    {{ job.category.name }}
+                                </li>
+                                <li class="mb-2">
+                                    <strong><i class="fas fa-briefcase me-2 text-muted"></i>Job Type:</strong> 
+                                    {{ job.job_type|title }}
+                                </li>
+                                <li class="mb-2">
+                                    <strong><i class="fas fa-dollar-sign me-2 text-muted"></i>Budget:</strong> 
+                                    ${{ job.budget }}
+                                </li>
+                                <li class="mb-2">
+                                    <strong><i class="fas fa-clock me-2 text-muted"></i>Posted:</strong> 
+                                    {{ job.created_at|timesince }} ago
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-primary">Required Skills</h6>
+                            <div class="mb-3">
+                                {% for skill in job.skills_required.all %}
+                                <span class="badge bg-primary me-1 mb-2 px-3 py-2">{{ skill.name }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6 class="text-primary">Employer Information</h6>
+                        <div class="d-flex align-items-center p-3 bg-light rounded">
+                            <div class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center me-3" 
+                                 style="width: 60px; height: 60px; font-size: 20px; font-weight: bold;">
+                                {{ job.employer.user.username|first|upper }}
+                            </div>
+                            <div>
+                                <h6 class="mb-1">{{ job.employer.user.username }}</h6>
+                                {% if job.employer.company_name %}
+                                <p class="text-muted mb-1">
+                                    <i class="fas fa-building me-1"></i>
+                                    {{ job.employer.company_name }}
+                                </p>
+                                {% endif %}
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    Member since {{ job.employer.user.date_joined|date:"M Y" }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apply Section -->
+            {% if user.is_authenticated and user.user_type == 'freelancer' %}
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-rocket me-2"></i>Apply for this Job</h5>
+                </div>
+                <div class="card-body">
+                    
+                    {% if job.google_form_url %}
+                    <!-- Google Forms Application Option -->
+                    <div class="mb-4 p-4 bg-light rounded">
+                        <div class="text-center">
+                            <i class="fab fa-google fa-3x text-success mb-3"></i>
+                            <h5 class="text-success">Quick Apply with Google Forms</h5>
+                            <p class="mb-3">The employer prefers applications via Google Forms for faster processing.</p>
+                            
+                            <a href="{{ job.google_form_url }}" 
+                               target="_blank" 
+                               class="btn btn-success btn-lg px-5">
+                                <i class="fab fa-google me-2"></i>
+                                Apply via Google Forms
+                            </a>
+                            
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-external-link-alt me-1"></i>
+                                    Opens in new tab • Faster application process
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center my-4">
+                        <span class="bg-light px-3 py-1 rounded">OR</span>
+                    </div>
+                    {% endif %}
+
+                    <!-- Direct Application Form -->
+                    <div class="mb-4">
+                        <h6 class="text-primary">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            Apply Directly on WorkMate
+                        </h6>
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Your Proposal *</label>
+                                <textarea name="proposal" class="form-control" rows="5" 
+                                          placeholder="Describe your experience, why you're the perfect fit, and how you can help complete this project successfully..." required></textarea>
+                                <small class="form-text text-muted">Be specific about your skills and experience relevant to this job.</small>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Your Bid Amount ($) *</label>
+                                <input type="number" name="bid_amount" class="form-control" 
+                                       min="1" step="0.01" value="{{ job.budget }}" required>
+                                <small class="form-text text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Suggested budget: ${{ job.budget }} • You can propose a different amount
+                                </small>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                Submit Application
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            {% elif not user.is_authenticated %}
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5><i class="fas fa-lock me-2"></i>Interested in this job?</h5>
+                    <p class="mb-4">Sign in to apply for this position</p>
+                    
+                    <div class="d-flex justify-content-center gap-3 mb-4">
+                        <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-primary px-4">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </a>
+                        <a href="{% url 'signup' %}" class="btn btn-outline-primary px-4">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </a>
+                    </div>
+                    
+                    {% if job.google_form_url %}
+                    <hr>
+                    <div class="mt-4">
+                        <h6>External Application Available</h6>
+                        <p class="mb-3">You can also apply directly via Google Forms without signing in:</p>
+                        <a href="{{ job.google_form_url }}" 
+                           target="_blank" 
+                           class="btn btn-success">
+                            <i class="fab fa-google me-2"></i>
+                            Apply with Google Forms
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="col-md-4">
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    {% if job.google_form_url %}
+                    <div class="d-grid mb-3">
+                        <a href="{{ job.google_form_url }}" target="_blank" class="btn btn-success">
+                            <i class="fab fa-google me-2"></i>
+                            Apply with Google Forms
+                        </a>
+                    </div>
+                    {% endif %}
+                    
+                    {% if user.is_authenticated and user.user_type == 'freelancer' %}
+                    <div class="d-grid">
+                        <a href="#apply-form" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            Apply on WorkMate
+                        </a>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-grid mt-3">
+                        <a href="{% url 'job_list' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Back to Jobs
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Summary -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Job Summary</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Status:</strong>
+                        <span class="badge bg-{% if job.is_active %}success{% else %}secondary{% endif %}">
+                            {% if job.is_active %}Active{% else %}Closed{% endif %}
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Category:</strong><br>
+                        {{ job.category.name }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Job Type:</strong><br>
+                        {{ job.job_type|title }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Budget:</strong><br>
+                        ${{ job.budget }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Posted:</strong><br>
+                        {{ job.created_at|date:"M d, Y" }}
+                    </div>
+                    {% if job.google_form_url %}
+                    <div class="mb-3">
+                        <strong>External Apply:</strong><br>
+                        <span class="badge bg-info">
+                            <i class="fab fa-google me-1"></i>
+                            Google Forms
+                        </span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if user == job.employer.user %}
+                    <div class="mt-4 pt-3 border-top">
+                        <h6>Job Management</h6>
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-warning btn-sm">
+                                <i class="fas fa-edit me-1"></i>Edit Job
+                            </a>
+                            <a href="#" class="btn btn-danger btn-sm">
+                                <i class="fas fa-times me-1"></i>Close Job
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Similar Jobs -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-briefcase me-2"></i>Similar Jobs</h5>
+                </div>
+                <div class="card-body">
+                    {% for similar_job in similar_jobs %}
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h6 class="mb-1">
+                            <a href="{% url 'job_detail' similar_job.id %}" class="text-decoration-none">
+                                {{ similar_job.title }}
+                            </a>
+                        </h6>
+                        <p class="text-muted mb-1 small">{{ similar_job.description|truncatewords:10 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-primary">{{ similar_job.category.name }}</span>
+                            <strong class="text-success">${{ similar_job.budget }}</strong>
+                        </div>
+                        {% if similar_job.google_form_url %}
+                        <small class="text-info">
+                            <i class="fab fa-google me-1"></i>
+                            Google Forms
+                        </small>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <p class="text-muted text-center py-3">
+                        <i class="fas fa-search me-1"></i>
+                        No similar jobs found.
+                    </p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: none;
+        border-radius: 10px;
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+    }
+    
+    .card-header {
+        border-bottom: 1px solid rgba(0,0,0,0.125);
+        font-weight: 600;
+    }
+    
+    .badge {
+        font-size: 0.75em;
+        font-weight: 500;
+    }
+    
+    .btn {
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.2s ease-in-out;
+    }
+    
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+    
+    .bg-info {
+        background: linear-gradient(135deg, #17a2b8, #138496) !important;
+    }
+    
+    .bg-success {
+        background: linear-gradient(135deg, #28a745, #20c997) !important;
+    }
+</style>
+
+<!-- Add Font Awesome for icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+{% endblock %}
